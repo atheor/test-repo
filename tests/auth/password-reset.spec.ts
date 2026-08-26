@@ -4,7 +4,14 @@ import { ACTIVE_ACCOUNT, UNKNOWN_EMAIL, VALID_NEW_PASSWORD } from "../../src/dat
 /**
  * Reference spec: flow calls plus assertions only. Kept green so the platform's
  * dry-run gate has a known-good baseline to compare a generated spec against.
+ *
+ * This journey belongs to the local demo app, not to the Swag Labs system under
+ * test, so it pins its own baseURL rather than inheriting the project default.
+ * Both `page` and `request` resolve relative URLs against it, which is what
+ * keeps the mailbox endpoints pointed at the demo app.
  */
+test.use({ baseURL: process.env.DEMO_APP_URL ?? "http://localhost:5199" });
+
 test.describe("password reset", () => {
   test("an active account receives a reset link and can set a new password", async ({
     passwordReset,
